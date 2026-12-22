@@ -367,7 +367,8 @@ open Complexification
 /-- `f` is *real analytic* on `U` in the sense of Milnor ([GN26, Definition 2.2.2];
 Glöckner, Banach Center Publ. 55 (2002), Definition 2.3): it extends to a complex analytic map
 `g : E_ℂ → F_ℂ` on an open neighbourhood `V` of `U` in `E_ℂ`, i.e.
-`g (x + i 0) = f x + i 0` for `x ∈ U`. -/
+`g (x + i 0) = f x + i 0` for `x ∈ U`. In both sources `U` is open; here `U` is any set, and the
+condition says that `f` extends to a real analytic map on a neighbourhood of `U`. -/
 def RealAnalyticOn (f : E → F) (U : Set E) : Prop :=
   ∃ V : Set (Complexification E), IsOpen V ∧ ∃ g : Complexification E → Complexification F,
     ComplexAnalyticOn g V ∧ ∀ x ∈ U, ofReal x ∈ V ∧ g (ofReal x) = ofReal (f x)

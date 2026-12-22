@@ -443,7 +443,8 @@ theorem ContDiffLC₂.contDiffLC_left (hf : ContDiffLC₂ k ℓ f U V) (hU : Has
   rw [iteratedDMB_congr_of_eventuallyEq i hev, hid i hi p.1 hp.1 p.2]
   exact hD'H ⟨⟨interior_subset hp.1, hy⟩, mem_univ _⟩
 
-/-- **[GN26, Proposition 1.7.33(a)]** (p. 108), for sets with dense interior: every map
+/-- **[GN26, Proposition 1.7.33(a)]** (p. 108), first assertion, for sets with dense interior:
+every map
 that is `C^{k+ℓ}` on `U × V` is `C^{k,ℓ}`, the extensions of the mixed differentials being given
 by (1.107),
 `d^(i,j) f(x, y, v, w) = d^(j+i) f((x, y), (0, w₁), …, (0, wⱼ), (v₁, 0), …, (vᵢ, 0))`. -/

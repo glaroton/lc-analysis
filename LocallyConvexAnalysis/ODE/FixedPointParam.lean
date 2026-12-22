@@ -14,7 +14,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # Fixed points of contractions depending on a parameter in a locally convex space
 
-Reference: [GN26, Propositions 2.3.26(a)] and 2.3.27(a), pp. 163–166.
+Reference: [GN26, Propositions 2.3.26(a) and 2.3.27(a)], pp. 163–166.
 
 Let `E` be a real topological vector space, `P ⊆ E` open, `F` a Banach space, `U ⊆ F` open and
 `C ⊆ U` closed and nonempty. Let `f : E × F → F` be such that each `f_p = f(p, ·)`, `p ∈ P`, maps
@@ -33,8 +33,9 @@ Michal–Bastiani, if `f` is.
 
 ## Main results
 
-* `UniformContraction.continuousOn_fixedPoint` ([GN26, Proposition 2.3.26(a)]): if `f` is
-  continuous on `P × U`, then `φ` is continuous on `P`.
+* `UniformContraction.continuousOn_fixedPoint` ([GN26, Proposition 2.3.26(a)], stated there for
+  a topological parameter space and a complete metric space; here in the setting above): if `f`
+  is continuous on `P × U`, then `φ` is continuous on `P`.
 * `UniformContraction.contDiffMBOn_fixedPoint` ([GN26, Proposition 2.3.27(a)] for `k = 1`):
   if `f` is `C^1` on `P × U` in the sense of Michal–Bastiani, then so is `φ` on `P`, with
   `dφ(p, q) = ∑ₙ Aₚⁿ bₚ(q)` (`UniformContraction.hasDirDerivAt_fixedPoint`): the Neumann series

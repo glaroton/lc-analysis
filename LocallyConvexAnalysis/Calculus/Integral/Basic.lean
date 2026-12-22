@@ -55,7 +55,10 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   {F : Type v} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
   [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] [T2Space F]
 
-/-- `y` is a weak integral of `γ` over `[a, b]`. -/
+/-- `y` is a weak integral of `γ` over `[a, b]` ([GN26, Definition 1.1.6], stated there for
+continuous `γ`). No continuity or integrability of `γ` is assumed here; since the integral of a
+non-integrable function is `0` by convention, the predicate is meaningful only when each `φ ∘ γ`
+is interval integrable, as in the results below, which assume `γ` continuous. -/
 def HasWeakIntegral (γ : ℝ → F) (a b : ℝ) (y : F) : Prop :=
   ∀ φ : F →L[ℝ] ℝ, φ y = ∫ t in a..b, φ (γ t)
 

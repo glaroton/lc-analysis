@@ -46,8 +46,9 @@ for a sesquilinear form on any module).
   No completeness is used.
 * `isOrthoComplemented_iff_bijective_gram`: for a subspace with an orthogonal projection `P_L`,
   `L` is ortho-complemented iff the **Gram operator** `G_L = P_L J|_L` (`gram`, characterized by
-  `⟪G_L x, y⟫ = [x, y]` on `L`) is bijective (condition (3.1) in Bognár's proof of Theorem V.3.4;
-  [AI89, Lemma 1.7.11 and Theorem 1.7.16], a ⇔ b).
+  `⟪G_L x, y⟫ = [x, y]` on `L`) is bijective (cf. condition (3.1), `R(G_L) = L`, in Bognár's
+  proof of Theorem V.3.4, and [AI89, Lemma 1.7.11 and Theorem 1.7.16], a ⇔ b, where the condition
+  is `0 ∈ ρ(G_L)`; for complete `L` this is the same as bijectivity).
 * `isOrthoComplemented_iff_exists_projector`: `L` is ortho-complemented iff there is a
   **continuous `J`-orthogonal projector** onto `L`, i.e. `Q` with `[Q w, t] = [w, t]` for
   `t ∈ L`; such a projector is unique (`IsOrthoComplemented.eq_of_projector`).
@@ -600,8 +601,9 @@ theorem IsOrthoComplemented.injective_gram (hL : J.IsOrthoComplemented L) :
   rw [sub_zero] at this
   exact Subtype.ext (hL.eq_zero x.2 this)
 
-/-- `L` is ortho-complemented iff its Gram operator is bijective ([Bog74, (3.1)] in the proof of
-Theorem V.3.4; [AI89, Theorem 1.7.16], a ⇔ b). -/
+/-- `L` is ortho-complemented iff its Gram operator is bijective (cf. [Bog74, (3.1)] in the
+proof of Theorem V.3.4, the range condition `R(G_L) = L`, and [AI89, Theorem 1.7.16], a ⇔ b,
+where the condition is `0 ∈ ρ(G_L)`, the same as bijectivity when `L` is complete). -/
 theorem isOrthoComplemented_iff_bijective_gram :
     J.IsOrthoComplemented L ↔ Function.Bijective (J.gram L) :=
   ⟨fun hL ↦ ⟨hL.injective_gram, isOrthoComplemented_iff_surjective_gram.1 hL⟩,
