@@ -19,7 +19,8 @@ For a locally convex space `E` (real scalars), `StrongDual ℝ E` carries the to
 convergence on bounded sets. We first prove semi-reflexivity and reflexivity criteria for general
 locally convex spaces. Then we let `E = lim Eₙ` be a Silva space (`LCDirectLimit.IsSilva`), with
 `T₁` sequential steps having bounded `0`-neighbourhoods (for instance Banach spaces), and show
-that `E` is a `k_ω`-space, that its strong dual is a Fréchet space, and that `E` is reflexive and
+that `E` is a `k_ω`-space and that its strong dual is a Fréchet space. If the steps are also
+barrelled (Banach steps are; an incomplete normed step need not be), then `E` is reflexive and
 complete.
 
 ## Main definitions

@@ -10,6 +10,7 @@ open LocallyConvex.Analysis
 -- First-order calculus (`Calculus/MichalBastiani.lean`)
 #print axioms ContDiffMBOn.exists_clm
 #print axioms ContDiffMBOn.integral_dMB
+#print axioms ContDiffMBOn.tendsto_quotient
 #print axioms sub_mem_of_hasDirDerivAt
 #print axioms ContDiffMBOn.comp
 #print axioms contDiffMBOn_one_of_partials
