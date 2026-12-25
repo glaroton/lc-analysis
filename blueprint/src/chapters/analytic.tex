@@ -419,11 +419,12 @@ Continuous linear maps and constants are real analytic.
     LocallyConvex.Analysis.hasPowerSeriesOnDisc_resolvent, LocallyConvex.Analysis.hasSum_expSum,
     LocallyConvex.Analysis.expSum_add, LocallyConvex.Analysis.isUnit_expSum,
     LocallyConvex.Analysis.hasDirDerivAt_expSum_smul, LocallyConvex.Analysis.hasDirDerivAt_expSum_zero,
-    LocallyConvex.Analysis.ComplexCIA.hasWeakIntegral_expIntegrand, LocallyConvex.Analysis.smoothMBOn_expSum}
+    LocallyConvex.Analysis.ComplexCIA.hasWeakIntegral_expIntegrand, LocallyConvex.Analysis.smoothMBOn_expSum,
+    LocallyConvex.Analysis.ComplexCIA.complexAnalyticOn_expSum, LocallyConvex.Analysis.realAnalyticOn_expSum}
   \leanok
-  \uses{thm:cia-inversion}
+  \uses{thm:cia-inversion, def:real-analytic, thm:complex-analytic-iff}
   Let $A$ be a Mackey complete continuous inverse algebra. Then the series
-  $\exp x = \sum_n x^n / n!$ converges in $A$, the map $\exp \colon A \to A^\times$ is smooth,
+  $\exp x = \sum_n x^n / n!$ converges in $A$, the map $\exp \colon A \to A^\times$ is real analytic (complex analytic if $A$ is complex),
   $\exp(x + y) = \exp x \exp y$ for commuting $x$, $y$, and
   $\frac{d}{dt} \exp(tx) = x \exp(tx)$.
 \end{theorem}
@@ -444,8 +445,11 @@ Continuous linear maps and constants are real analytic.
   as a weak integral: applying a continuous functional, $(\zeta - x)^{-1} = \sum_n \zeta^{-n-1} x^n$
   on the circle, and the scalar Cauchy formula gives the coefficients $1/n!$ of $e^\zeta$. The
   integrand is smooth in $(x, t)$, and parameter-dependent weak integrals of smooth maps into a
-  Mackey complete space are smooth. Gl\"ockner and Neeb use the holomorphic functional calculus
-  of $A_{\mathbb{C}}$ and state that $\exp$ is analytic; the analyticity is not formalized.
+  Mackey complete space are smooth. Differentiating under the integral sign, $d\exp(x)(h)$ is
+  the integral of $e^{\zeta}\zeta(\zeta - x)^{-1} h (\zeta - x)^{-1}$, which is complex linear in
+  $h$; hence $\exp$ is holomorphic, that is, complex analytic. The exponential of a real algebra
+  is the restriction of that of $A_{\mathbb{C}}$. Gl\"ockner and Neeb use the holomorphic
+  functional calculus of $A_{\mathbb{C}}$.
 \end{proof}
 
 \begin{theorem}[Identity theorems {\cite[Thms.~2.1.16, 2.2.8]{GN26}}]

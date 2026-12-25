@@ -449,3 +449,5 @@ open LocallyConvex.Analysis
 #print axioms LocallyConvex.Analysis.hasDirDerivAt_expSum_smul
 #print axioms LocallyConvex.Analysis.hasDirDerivAt_expSum_zero
 #print axioms LocallyConvex.Analysis.smoothMBOn_expSum
+#print axioms LocallyConvex.Analysis.ComplexCIA.complexAnalyticOn_expSum
+#print axioms LocallyConvex.Analysis.realAnalyticOn_expSum

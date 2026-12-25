@@ -14,7 +14,8 @@ public import LocallyConvexAnalysis.Calculus.Operations
 /-! # The exponential function of a Mackey complete continuous inverse algebra
 
 Let `A` be a Mackey complete continuous inverse algebra. The exponential series
-`exp x = ∑ xⁿ / n!` converges in `A`, the map `exp : A → A` is smooth with values in the units,
+`exp x = ∑ xⁿ / n!` converges in `A`, the map `exp : A → A` is real analytic (complex analytic
+if `A` is complex) with values in the units,
 `exp (x + y) = exp x · exp y` for commuting `x`, `y`, and `d/dt exp (t x) = x exp (t x)`
 ([GN26, Example 5.6.9]). In `lc-lie-groups` this gives the exponential function of the Lie
 group `A^×`.
@@ -36,6 +37,8 @@ group `A^×`.
 * `hasDirDerivAt_expSum_smul`, `hasDirDerivAt_expSum_zero`: `d/dt exp (t x) = x exp (t x)` and
   `d exp (0) = id`.
 * `smoothMBOn_expSum`: **`exp` is smooth**.
+* `ComplexCIA.complexAnalyticOn_expSum`, `realAnalyticOn_expSum`: **`exp` is complex analytic**
+  on a complex algebra, and **real analytic** on a real one.
 * `ComplexCIA.hasWeakIntegral_expIntegrand`: the Cauchy integral formula
   `exp x = (2πi)⁻¹ ∮_{|ζ| = R} e^ζ (ζ - x)⁻¹ dζ`, as a weak integral.
 
@@ -53,8 +56,10 @@ group `A^×`.
   neighbourhood.
 * The integral formula is checked against the series one functional at a time, with the scalar
   Cauchy formula for the coefficients of `e^ζ` and dominated convergence.
-* [GN26, Example 5.6.9] states that the exponential function is analytic. Only smoothness is
-  proved here.
+* For the analyticity, the differential of `exp` is computed by differentiation under the
+  integral sign; the differential of the integrand, `h ↦ e^ζ ζ (ζ - x)⁻¹ h (ζ - x)⁻¹`, is complex
+  linear, so `exp` is holomorphic on `A_ℂ`, hence complex analytic. The exponential of a real
+  algebra is the restriction of that of `A_ℂ`.
 
 ## References
 
@@ -569,6 +574,94 @@ theorem smoothMBOn_expSum : SmoothMBOn (expSum : A → A) univ := by
   rw [(hasWeakIntegral_expIntegrand hR hRr hx).weakIntegral_eq, smul_smul,
     inv_mul_cancel₀ (by positivity), one_smul]
 
+/-! ### Analyticity -/
+
+omit [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
+  [ContinuousInverseAlgebra A] [MackeyComplete A] in
+/-- Weak integrals commute with complex scalars, also when they do not exist (junk value
+`0`). -/
+theorem weakIntegral_complex_smul (γ : ℝ → A) (a b : ℝ) (c : ℂ) :
+    weakIntegral (fun t ↦ c • γ t) a b = c • weakIntegral γ a b := by
+  rcases eq_or_ne c 0 with rfl | hc
+  · simp only [zero_smul]
+    exact (show HasWeakIntegral (fun _ : ℝ ↦ (0 : A)) a b 0 from fun ψ ↦ by simp).weakIntegral_eq
+  let L : ℂ → A →L[ℝ] A := fun c ↦
+    { toFun := fun v ↦ c • v
+      map_add' := smul_add c
+      map_smul' := fun r v ↦ smul_comm c r v
+      cont := continuous_const_smul c }
+  by_cases h : ∃ y, HasWeakIntegral γ a b y
+  · obtain ⟨y, hy⟩ := h
+    rw [hy.weakIntegral_eq]
+    exact (hy.map (L c)).weakIntegral_eq
+  · have h' : ¬ ∃ y, HasWeakIntegral (fun t ↦ c • γ t) a b y := fun ⟨y, hy⟩ ↦ h ⟨c⁻¹ • y, by
+      have h1 := hy.map (L c⁻¹)
+      simpa [L, smul_smul, inv_mul_cancel₀ hc] using h1⟩
+    simp only [weakIntegral, dite_false, h, h', smul_zero]
+
+omit [MackeyComplete A] [LocallyConvexSpace ℝ A] in
+/-- The partial differential of the integrand in `x` is complex linear. -/
+theorem dMB_expIntegrand_smul {R r : ℝ} (hR : 0 < R) (hRr : R⁻¹ ≤ r) {x : A}
+    (hx : x ∈ resolventDom A r) (t : ℝ) (c : ℂ) (h : A) :
+    dMB (expIntegrand R) ((x, t), (c • h, 0)) = c • dMB (expIntegrand R) ((x, t), (h, 0)) := by
+  set ζ : ℂ := R * Complex.exp (t * Complex.I) with hζ
+  set W : ℂ := Complex.exp ζ * ζ with hW
+  have hn : ‖ζ‖ = R := by simp [ζ, Complex.norm_exp_ofReal_mul_I, abs_of_pos hR]
+  have hu : IsUnit (ζ • (1 : A) - x) := (isUnit_smul_one_sub hx
+    (norm_ne_zero_iff.1 (by rw [hn]; exact hR.ne')) (by rw [hn]; exact hRr)).1
+  set gi : A := Ring.inverse (ζ • (1 : A) - x) with hgi
+  have key : ∀ v : A, HasDirDerivAt (expIntegrand R) (x, t) (v, 0) (W • (gi * v * gi)) := by
+    intro v
+    have h1 := hasDirDerivAt_inverse hu (-v)
+    unfold HasDirDerivAt at h1 ⊢
+    have h2 := h1.const_smul W
+    have e : W • -(gi * -v * gi) = W • (gi * v * gi) := by
+      rw [mul_neg, neg_mul, neg_neg]
+    rw [e] at h2
+    refine h2.congr fun s ↦ ?_
+    have e1 : (x, t) + s • (v, (0 : ℝ)) = (x + s • v, t) := by simp
+    have e2 : ζ • (1 : A) - (x + s • v) = ζ • (1 : A) - x + s • -v := by
+      rw [smul_neg]; abel
+    rw [e1]
+    change _ = s⁻¹ • (W • Ring.inverse (ζ • (1 : A) - (x + s • v)) - W • gi)
+    rw [e2, ← smul_sub, smul_comm]
+  rw [(key _).dMB_eq, (key _).dMB_eq, mul_smul_comm, smul_mul_assoc, smul_comm]
+
+/-- **The exponential function of a Mackey complete complex continuous inverse algebra is
+complex analytic** ([GN26, Example 5.6.9]): it is smooth, and its differentials are complex
+linear, by differentiation under the integral sign in the Cauchy integral formula. -/
+theorem complexAnalyticOn_expSum : ComplexAnalyticOn (expSum : A → A) univ := by
+  refine (complexAnalyticOn_iff_holomorphicOn isOpen_univ).2
+    ⟨smoothMBOn_expSum, fun x₀ _ c h ↦ ?_⟩
+  obtain ⟨r, hr, hx₀⟩ := exists_radius_resolvent x₀
+  have hx₀' : x₀ ∈ resolventDom A r := hx₀
+  have hR : (0 : ℝ) < 2 / r := by positivity
+  have hRr : (2 / r)⁻¹ < r := by rw [inv_div]; linarith
+  have hπ : (0 : ℝ) ≤ 2 * π := by positivity
+  set G : A → A := fun x ↦ weakIntegral (fun t ↦ expIntegrand (2 / r) (x, t)) 0 (2 * π) with hG
+  have hF : ContDiffMBOn 2 (expIntegrand (A := A) (2 / r)) (resolventDom A r ×ˢ univ) :=
+    smoothMBOn_expIntegrand hR hRr.le 2
+  have hGs : ContDiffMBOn 1 G (resolventDom A r) :=
+    (SmoothMBOn.smoothMBOn_weakIntegral (a := 0) (b := 2 * π) isOpen_univ hπ (subset_univ _)
+      (isOpen_resolventDom r) (smoothMBOn_expIntegrand (A := A) hR hRr.le)) 1
+  have hd : ∀ v : A, dMB expSum (x₀, v) = (2 * π)⁻¹ • weakIntegral
+      (fun t ↦ dMB (expIntegrand (2 / r)) ((x₀, t), (v, 0))) 0 (2 * π) := by
+    intro v
+    have h1 : HasDirDerivAt G x₀ v (dMB G (x₀, v)) := hGs.2.1 x₀ hx₀' v
+    have h2 := h1.const_smul (2 * π)⁻¹
+    have h3 : HasDirDerivAt expSum x₀ v ((2 * π)⁻¹ • dMB G (x₀, v)) :=
+      h2.congr_of_eventuallyEq (eventuallyEq_of_mem ((isOpen_resolventDom r).mem_nhds hx₀')
+        fun x hx ↦ by
+          change (2 * π)⁻¹ • G x = expSum x
+          simp only [hG]
+          rw [(hasWeakIntegral_expIntegrand hR hRr hx).weakIntegral_eq, smul_smul,
+            inv_mul_cancel₀ (by positivity), one_smul])
+    rw [h3.dMB_eq, ContDiffMBOn.dMB_weakIntegral_of_mackey isOpen_univ hπ (subset_univ _)
+      (isOpen_resolventDom r) hF hx₀' v]
+  rw [hd, hd]
+  simp only [dMB_expIntegrand_smul hR hRr.le hx₀']
+  rw [weakIntegral_complex_smul, smul_comm]
+
 end ComplexCIA
 
 end Complex
@@ -677,6 +770,13 @@ theorem hasDirDerivAt_expSum_zero (x : A) : HasDirDerivAt (expSum : A → A) 0 x
   have h := hasDirDerivAt_expSum_smul x 0
   unfold HasDirDerivAt at h ⊢
   simpa [expSum_zero] using h
+
+/-- **The exponential function of a Mackey complete continuous inverse algebra is real
+analytic** ([GN26, Example 5.6.9]): the exponential of `A_ℂ` is a complex analytic
+extension. -/
+theorem realAnalyticOn_expSum : RealAnalyticOn (expSum : A → A) univ :=
+  ⟨univ, isOpen_univ, expSum, ComplexCIA.complexAnalyticOn_expSum, fun x _ ↦
+    ⟨mem_univ _, (ofReal_expSum x).symm⟩⟩
 
 end Real
 

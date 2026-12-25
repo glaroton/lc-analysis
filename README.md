@@ -356,8 +356,10 @@ elements of the target and checked seminorm by seminorm, so no completion is use
   elements (`expSum_add`), `d/dt exp (t x) = x exp (t x)` (`hasDirDerivAt_expSum_smul`), and
   **`exp` is smooth** (`smoothMBOn_expSum`), by the Cauchy integral formula
   `exp x = (2πi)⁻¹ ∮ e^ζ (ζ - x)⁻¹ dζ` (`ComplexCIA.hasWeakIntegral_expIntegrand`) and
-  differentiation under the integral sign. Only the function `e^ζ` of the holomorphic functional
-  calculus is used. The analyticity of `exp` stated in [GN26] is not proved.
+  differentiation under the integral sign. The differentials are complex linear on a complex
+  algebra, so **`exp` is complex analytic** (`ComplexCIA.complexAnalyticOn_expSum`), and **real
+  analytic** on a real algebra (`realAnalyticOn_expSum`), through the complexification. Only the
+  function `e^ζ` of the holomorphic functional calculus is used.
 * [`Analytic/BanachHolomorphic.lean`](LocallyConvexAnalysis/Analytic/BanachHolomorphic.lean): on
   complex normed spaces, complex analytic maps are exactly Mathlib's complex differentiable maps,
   and these are `C¹` over `ℂ` (`DifferentiableOn.contDiffOn_one_complex`).
