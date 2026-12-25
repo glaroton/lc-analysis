@@ -89,6 +89,7 @@ public import LocallyConvexAnalysis.Spaces.DirectLimit
 public import LocallyConvexAnalysis.Spaces.DirectLimitQuotient
 public import LocallyConvexAnalysis.Spaces.DirectSum
 public import LocallyConvexAnalysis.Spaces.InverseAlgebra
+public import LocallyConvexAnalysis.Spaces.InverseAlgebraExp
 public import LocallyConvexAnalysis.Spaces.Silva
 public import LocallyConvexAnalysis.Spaces.SilvaDuality
 public import LocallyConvexAnalysis.Topology.DirectLimit

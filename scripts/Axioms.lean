@@ -437,3 +437,15 @@ open LocallyConvex.Analysis
 -- Implicit functions with finite-dimensional values (`Calculus/ImplicitFinite.lean`)
 #print axioms contDiffMBOn_of_implicit
 #print axioms smoothMBOn_of_implicit
+-- The exponential function of a Mackey complete continuous inverse algebra
+-- (`Spaces/InverseAlgebraExp.lean`)
+#print axioms LocallyConvex.Analysis.exists_pow_bound
+#print axioms LocallyConvex.Analysis.hasPowerSeriesOnDisc_resolvent
+#print axioms LocallyConvex.Analysis.ComplexCIA.hasWeakIntegral_expIntegrand
+#print axioms LocallyConvex.Analysis.ComplexCIA.smoothMBOn_expSum
+#print axioms LocallyConvex.Analysis.hasSum_expSum
+#print axioms LocallyConvex.Analysis.expSum_add
+#print axioms LocallyConvex.Analysis.isUnit_expSum
+#print axioms LocallyConvex.Analysis.hasDirDerivAt_expSum_smul
+#print axioms LocallyConvex.Analysis.hasDirDerivAt_expSum_zero
+#print axioms LocallyConvex.Analysis.smoothMBOn_expSum

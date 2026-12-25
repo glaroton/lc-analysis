@@ -348,6 +348,16 @@ elements of the target and checked seminorm by seminorm, so no completion is use
 * [`Spaces/InverseAlgebra.lean`](LocallyConvexAnalysis/Spaces/InverseAlgebra.lean): inversion in
   continuous inverse algebras is smooth, complex analytic and real analytic ([GN26, Corollary 1.3.8,
   Example 2.1.15, Proposition 2.2.13]).
+* [`Spaces/InverseAlgebraExp.lean`](LocallyConvexAnalysis/Spaces/InverseAlgebraExp.lean): the
+  exponential function of a Mackey complete continuous inverse algebra ([GN26, Example 5.6.9]).
+  The series `exp x = ∑ xⁿ / n!` converges (`hasSum_expSum`), because the powers of an element
+  grow at most geometrically (`exists_pow_bound`, from the Neumann series
+  `hasPowerSeriesOnDisc_resolvent`; no completeness); `exp (x + y) = exp x · exp y` for commuting
+  elements (`expSum_add`), `d/dt exp (t x) = x exp (t x)` (`hasDirDerivAt_expSum_smul`), and
+  **`exp` is smooth** (`smoothMBOn_expSum`), by the Cauchy integral formula
+  `exp x = (2πi)⁻¹ ∮ e^ζ (ζ - x)⁻¹ dζ` (`ComplexCIA.hasWeakIntegral_expIntegrand`) and
+  differentiation under the integral sign. Only the function `e^ζ` of the holomorphic functional
+  calculus is used. The analyticity of `exp` stated in [GN26] is not proved.
 * [`Analytic/BanachHolomorphic.lean`](LocallyConvexAnalysis/Analytic/BanachHolomorphic.lean): on
   complex normed spaces, complex analytic maps are exactly Mathlib's complex differentiable maps,
   and these are `C¹` over `ℂ` (`DifferentiableOn.contDiffOn_one_complex`).
